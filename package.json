@@ -1,0 +1,12 @@
+{
+  "name": "popcornreviews-website",
+  "version": "1.0.0",
+  "description": "A comprehensive, frontend-only movie review and rating platform built with vanilla HTML, CSS, and JavaScript. Discover movies, read reviews, and share your thoughts about your favorite films! Features a stunning modern design with glass-morphism effects and premium IMDb-style movie detail pages.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Shubham Gupta",
+  "license": "ISC"
+}

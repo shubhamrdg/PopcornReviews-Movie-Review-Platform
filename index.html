@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PopcornReviews - Your ultimate movie review and rating platform">
+    <meta name="keywords" content="movies, reviews, ratings, cinema, films">
+    <title>PopcornReviews - Movie Review Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading movies...</p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="notification-toast">
+        <span id="notification-message"></span>
+        <button id="close-notification" class="close-btn">&times;</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>PopcornReviews</h1>
+            </div>
+            <nav class="nav">
+                <button id="home-btn" class="nav-btn active">
+                    <i class="fas fa-home"></i>
+                    Home
+                </button>
+                <button id="favorites-btn" class="nav-btn">
+                    <i class="fas fa-heart"></i>
+                    Favorites
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <!-- Search & Filters -->
+            <div class="search-section">
+                <div class="container">
+                    <div class="search-bar">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="search-input" placeholder="Search for movies..." autocomplete="off">
+                            <button id="clear-search" class="clear-btn">&times;</button>
+                        </div>
+                        <button id="search-btn" class="btn btn-primary">Search</button>
+                    </div>
+                    
+                    <!-- Search Suggestions -->
+                    <div id="search-suggestions" class="search-suggestions"></div>
+                    
+                    <!-- Filters -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="genre-filter">Genre:</label>
+                            <select id="genre-filter">
+                                <option value="">All Genres</option>
+                                <option value="28">Action</option>
+                                <option value="12">Adventure</option>
+                                <option value="16">Animation</option>
+                                <option value="35">Comedy</option>
+                                <option value="80">Crime</option>
+                                <option value="99">Documentary</option>
+                                <option value="18">Drama</option>
+                                <option value="10751">Family</option>
+                                <option value="14">Fantasy</option>
+                                <option value="36">History</option>
+                                <option value="27">Horror</option>
+                                <option value="10402">Music</option>
+                                <option value="9648">Mystery</option>
+                                <option value="10749">Romance</option>
+                                <option value="878">Science Fiction</option>
+                                <option value="53">Thriller</option>
+                                <option value="10752">War</option>
+                                <option value="37">Western</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="year-filter">Release Year:</label>
+                            <select id="year-filter">
+                                <option value="">All Years</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="sort-filter">Sort By:</label>
+                            <select id="sort-filter">
+                                <option value="popularity.desc">Popularity (High to Low)</option>
+                                <option value="popularity.asc">Popularity (Low to High)</option>
+                                <option value="vote_average.desc">Rating (High to Low)</option>
+                                <option value="vote_average.asc">Rating (Low to High)</option>
+                                <option value="release_date.desc">Release Date (Newest)</option>
+                                <option value="release_date.asc">Release Date (Oldest)</option>
+                            </select>
+                        </div>
+                        
+                        <button id="clear-filters" class="btn btn-secondary">Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movie Categories Navigation -->
+            <div class="category-navigation">
+                <div class="container">
+                    <div class="category-tabs">
+                        <button id="new-releases-tab" class="category-tab active" data-category="new-releases">
+                            <i class="fas fa-calendar-alt"></i>
+                            New Releases
+                        </button>
+                        <button id="bollywood-tab" class="category-tab" data-category="bollywood">
+                            <i class="fas fa-theater-masks"></i>
+                            Bollywood
+                        </button>
+                        <button id="action-tab" class="category-tab" data-category="action">
+                            <i class="fas fa-fist-raised"></i>
+                            Action
+                        </button>
+                        <button id="comedy-tab" class="category-tab" data-category="comedy">
+                            <i class="fas fa-grin-beam"></i>
+                            Comedy
+                        </button>
+                        <button id="horror-tab" class="category-tab" data-category="horror">
+                            <i class="fas fa-skull"></i>
+                            Horror
+                        </button>
+                        <button id="sci-fi-tab" class="category-tab" data-category="sci-fi">
+                            <i class="fas fa-space-shuttle"></i>
+                            Sci-Fi
+                        </button>
+                        <button id="popular-tab" class="category-tab" data-category="popular">
+                            <i class="fas fa-star"></i>
+                            Popular Movies
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Releases Section -->
+            <div id="new-releases-section" class="movies-section active">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="new-releases-title">New Releases</h2>
+                        <span id="new-releases-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- New Releases Movies Grid -->
+                    <div id="new-releases-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="new-releases-load-more" class="btn btn-primary">Load More New Releases</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bollywood Section -->
+            <div id="bollywood-section" class="movies-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="bollywood-title">Bollywood Movies</h2>
+                        <span id="bollywood-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- Bollywood Movies Grid -->
+                    <div id="bollywood-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="bollywood-load-more" class="btn btn-primary">Load More Bollywood Movies</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Section -->
+            <div id="action-section" class="movies-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="action-title">Action Movies</h2>
+                        <span id="action-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- Action Movies Grid -->
+                    <div id="action-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="action-load-more" class="btn btn-primary">Load More Action Movies</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comedy Section -->
+            <div id="comedy-section" class="movies-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="comedy-title">Comedy Movies</h2>
+                        <span id="comedy-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- Comedy Movies Grid -->
+                    <div id="comedy-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="comedy-load-more" class="btn btn-primary">Load More Comedy Movies</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horror Section -->
+            <div id="horror-section" class="movies-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="horror-title">Horror Movies</h2>
+                        <span id="horror-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- Horror Movies Grid -->
+                    <div id="horror-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="horror-load-more" class="btn btn-primary">Load More Horror Movies</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sci-Fi Section -->
+            <div id="sci-fi-section" class="movies-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="sci-fi-title">Sci-Fi Movies</h2>
+                        <span id="sci-fi-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- Sci-Fi Movies Grid -->
+                    <div id="sci-fi-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="sci-fi-load-more" class="btn btn-primary">Load More Sci-Fi Movies</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Movies Section -->
+            <div id="popular-section" class="movies-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 id="popular-title">Popular Movies</h2>
+                        <span id="popular-count" class="movies-count"></span>
+                    </div>
+                    
+                    <!-- Popular Movies Grid -->
+                    <div id="popular-grid" class="movies-grid">
+                        <!-- Movie cards will be dynamically inserted here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="load-more-section">
+                        <button id="popular-load-more" class="btn btn-primary">Load More Popular Movies</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Detail Page -->
+        <section id="movie-detail-page" class="page">
+            <div class="container">
+                <!-- Back Button -->
+                <button id="back-to-home" class="btn btn-secondary back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </button>
+                
+                <!-- Movie Detail Content -->
+                <div id="movie-detail-content" class="movie-detail-container">
+                    <!-- Content will be dynamically inserted here -->
+                </div>
+                
+                <!-- Reviews Section -->
+                <div class="reviews-section">
+                    <div class="reviews-header">
+                        <h3>User Reviews</h3>
+                        <button id="add-review-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Add Review
+                        </button>
+                    </div>
+                    
+                    <!-- Add Review Form -->
+                    <div id="review-form" class="review-form hidden">
+                        <h4 id="form-title">Add Your Review</h4>
+                        <div class="rating-input">
+                            <label>Your Rating:</label>
+                            <div class="star-rating">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                            <span id="rating-value" class="rating-value">0/5</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="review-title">Review Title:</label>
+                            <input type="text" id="review-title" placeholder="Give your review a title..." maxlength="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="review-text">Your Review:</label>
+                            <textarea id="review-text" placeholder="Share your thoughts about this movie..." rows="5"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button id="save-review" class="btn btn-primary">Save Review</button>
+                            <button id="cancel-review" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Reviews List -->
+                    <div id="reviews-list" class="reviews-list">
+                        <!-- Reviews will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Page -->
+        <section id="favorites-page" class="page">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Favorite Movies</h2>
+                    <span id="favorites-count" class="movies-count"></span>
+                </div>
+                
+                <div id="favorites-grid" class="movies-grid">
+                    <!-- Favorite movies will be dynamically inserted here -->
+                </div>
+                
+                <div id="no-favorites" class="no-content">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>No favorites yet</h3>
+                    <p>Start adding movies to your favorites by clicking the heart icon!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PopcornReviews</h4>
+                    <p>Your ultimate movie review and rating platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Powered by</h4>
+                    <p>OMDB API (Open Movie Database)</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Movie Discovery</li>
+                        <li>Favorites</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PopcornReviews. Built By <b>Shubham Gupta</b>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
